@@ -1,0 +1,278 @@
+/* style.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0b0f15;
+  --surface: #151c24;
+  --surface-light: #1e2832;
+  --accent: #d4a373;
+  --accent-soft: #e9cba7;
+  --text: #f0e7de;
+  --text-muted: #9ba7b4;
+  --border: #2a3540;
+  --success: #7c9a6e;
+  --card-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  --radius: 20px;
+  --transition: 0.2s ease;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  margin: 0;
+}
+
+.dashboard {
+  max-width: 1100px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand .name {
+  font-size: 2.4rem;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.tagline {
+  font-size: 0.9rem;
+  color: var(--accent);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.live-clock {
+  background: var(--surface-light);
+  padding: 0.6rem 1.5rem;
+  border-radius: 3rem;
+  font-size: 1.8rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 2px;
+  color: var(--accent-soft);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Now section with ring */
+.now-section {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.8rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+}
+
+.current-block {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.progress-ring {
+  width: 110px;
+  height: 110px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ring-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: var(--surface-light);
+  stroke-width: 8;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.4s ease;
+}
+
+.ring-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.block-info h2 {
+  font-size: 1.9rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+#blockTimeRange {
+  font-size: 1.1rem;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.block-note {
+  color: var(--text-muted);
+  font-style: italic;
+  max-width: 350px;
+}
+
+/* Timeline grid */
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.2rem;
+}
+
+.block-card {
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 1.2rem;
+  border: 1px solid var(--border);
+  transition: all var(--transition);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.block-card:hover {
+  border-color: var(--accent);
+  background: var(--surface-light);
+  transform: translateY(-3px);
+  box-shadow: 0 15px 25px rgba(0,0,0,0.4);
+}
+
+.block-card.active-block {
+  border: 2px solid var(--accent);
+  background: #1f2a30;
+  box-shadow: 0 0 18px rgba(212, 163, 115, 0.25);
+}
+
+.card-time {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.3px;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.card-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Journal */
+.journal-teaser {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  border: 1px solid var(--border);
+}
+
+.journal-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  color: var(--accent-soft);
+}
+
+.journal-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.journal-inputs input {
+  flex: 1 1 200px;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.8rem 1rem;
+  color: var(--text);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.journal-inputs input:focus {
+  border-color: var(--accent);
+}
+
+.btn-journal {
+  background: var(--accent);
+  border: none;
+  color: #0b0f15;
+  font-weight: 600;
+  padding: 0.7rem 1.8rem;
+  border-radius: 2rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+  letter-spacing: 0.4px;
+}
+
+.btn-journal:hover {
+  background: var(--accent-soft);
+}
+
+.journal-feedback {
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  color: var(--success);
+}
+
+.footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  padding-top: 1.2rem;
+}
+
+@media (max-width: 600px) {
+  .current-block {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sanskar · Daily Blueprint</title>
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Header with name and live clock -->
+    <header class="header">
+      <div class="brand">
+        <h1 class="name">Sanskar</h1>
+        <span class="tagline">Discipline · Growth · Clarity</span>
+      </div>
+      <div class="live-clock" id="liveClock">--:--:--</div>
+    </header>
+
+    <!-- Progress ring for current block -->
+    <section class="now-section">
+      <div class="current-block" id="currentBlockDisplay">
+        <div class="progress-ring">
+          <svg viewBox="0 0 100 100" class="ring-svg">
+            <circle cx="50" cy="50" r="45" class="ring-bg"></circle>
+            <circle cx="50" cy="50" r="45" class="ring-progress" id="progressCircle" stroke-dasharray="283" stroke-dashoffset="283"></circle>
+          </svg>
+          <div class="ring-text" id="ringTimeLeft">--</div>
+        </div>
+        <div class="block-info">
+          <h2 id="blockTitle">Wake Up</h2>
+          <p id="blockTimeRange">5:30 AM</p>
+          <p class="block-note" id="blockNote">Don't touch phone. Drink water.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive timeline cards -->
+    <section class="timeline-grid" id="timelineGrid">
+      <!-- Cards will be injected by JavaScript -->
+    </section>
+
+    <!-- Journal quick capture -->
+    <section class="journal-teaser">
+      <div class="journal-card">
+        <h3>🌙 Night Journal</h3>
+        <div class="journal-inputs">
+          <input type="text" id="learnedInput" placeholder="One thing I learned today...">
+          <input type="text" id="winInput" placeholder="One win (small or big)...">
+          <input type="text" id="tomorrowTasks" placeholder="Plan 3 tasks for tomorrow...">
+        </div>
+        <button id="saveJournalBtn" class="btn-journal">Save reflection</button>
+        <p class="journal-feedback" id="journalFeedback"></p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>@sanskar.talk · @sanskar.singh010 · 9PM sleep non-negotiable</p>
+    </footer>
+  </div>
+
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
